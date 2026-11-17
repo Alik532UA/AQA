@@ -146,6 +146,39 @@
 		</div>
 	</div>
 
+	<!-- Quick Access: Skills Cheatsheet Button (CV / Skills Mode) -->
+	<div class="px-3 pt-2 pb-0.5 border-b border-cyan-950/40">
+		<button
+			type="button"
+			onclick={() => {
+				onCategoryChange('A');
+				handleSlideClick('a-skills-cheatsheet');
+			}}
+			class="w-full text-left p-2 rounded-xl border transition-all duration-200 block cursor-pointer {activeSlideId ===
+			'a-skills-cheatsheet'
+				? 'border-2 border-cyan-400 bg-cyan-950/50 shadow-[0_0_14px_rgba(0,240,255,0.45)]'
+				: 'border-cyan-500/40 bg-[#061426] hover:border-cyan-400 hover:bg-[#0a203b]'}"
+			title="Переглянути шпаргалку вмінь та стеку (CV / Skills)"
+		>
+			<div class="flex items-center justify-between">
+				<span class="font-bold text-white text-xs flex items-center gap-1.5">
+					<span
+						class="w-2 h-2 rounded-full bg-cyan-400 {activeSlideId === 'a-skills-cheatsheet'
+							? 'animate-ping'
+							: ''}"
+					></span>
+					Skills Cheatsheet
+				</span>
+				<span
+					class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/50"
+				>
+					CV / Skills
+				</span>
+			</div>
+			<p class="text-cyan-300/90 text-[10px] mt-0.5">Всі вміння, пріоритет та стек</p>
+		</button>
+	</div>
+
 	<!-- Navigation Items by Category -->
 	<nav class="flex-1 overflow-y-auto px-3 py-3 space-y-2.5 text-xs text-white">
 		{#if activeCategory === 'M'}
@@ -235,6 +268,25 @@
 			</button>
 		{:else if activeCategory === 'A'}
 			<!-- ================= AUTOMATION QA NAVIGATION ================= -->
+
+			<!-- 0. Skills Cheatsheet -->
+			<button
+				type="button"
+				onclick={() => handleSlideClick('a-skills-cheatsheet')}
+				class="w-full text-left p-2.5 rounded-2xl border transition-all duration-200 block cursor-pointer {activeSlideId ===
+				'a-skills-cheatsheet'
+					? 'border-2 border-cyan-400 bg-cyan-950/20 shadow-[0_0_15px_rgba(0,240,255,0.25)]'
+					: 'border-slate-800 bg-[#060910] hover:border-cyan-700 hover:bg-[#09111c]'}"
+			>
+				<div class="flex items-center justify-between">
+					<p class="font-bold text-white text-xs">Skills Cheatsheet</p>
+					<span
+						class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40"
+						>CV</span
+					>
+				</div>
+				<p class="text-slate-400 text-[10px]">Шпаргалка вмінь та стеку</p>
+			</button>
 
 			<!-- 1. CI/CD Practices -->
 			<button

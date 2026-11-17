@@ -16,17 +16,18 @@
 
 ### Automation QA (.NET / C#)
 
-1. [CI/CD Practices](./02_automation_qa/01_CICD_Practices.md) — *Неперервна інтеграція та доставка (.NET)*
-2. [Design Principles & Approaches](./02_automation_qa/02_Design_Principles_and_Approaches.md) — *Принципи та підходи до проектування*
-3. [Platform Specific Test Automation](./02_automation_qa/03_Platform_Specific_Test_Automation.md) — *Автоматизація для конкретної платформи (.NET)*
-4. [Refactoring](./02_automation_qa/04_Refactoring.md) — *Рефакторинг тестового коду*
-5. [Test Automation Framework](./02_automation_qa/05_Test_Automation_Framework.md) — *Фреймворк для автоматизації тестування*
-6. [Test Automation Infrastructure](./02_automation_qa/06_Test_Automation_Infrastructure.md) — *Інфраструктура для автоматизації тестування*
-7. [Test Automation Patterns](./02_automation_qa/07_Test_Automation_Patterns.md) — *Шаблони для автоматизації тестування*
-8. [Version Control Systems](./02_automation_qa/08_Version_Control_Systems.md) — *Системи контролю версій (Git)*
-9. [Data Storages](./02_automation_qa/09_Data_Storages.md) — *Сховища даних та TDM*
-10. [SQL](./02_automation_qa/10_SQL.md) — *Найчастіше використовувані команди SQL*
-11. [SOLID](./02_automation_qa/11_SOLID.md) — *5 принципів ООП у C# / .NET*
+1. [Skills Cheatsheet](./02_automation_qa/01_Skills_Cheatsheet.md) — *Шпаргалка вмінь та стеку (Alik Zapolnov)*
+2. [CI/CD Practices](./02_automation_qa/02_CICD_Practices.md) — *Неперервна інтеграція та доставка (.NET)*
+3. [Design Principles & Approaches](./02_automation_qa/03_Design_Principles_and_Approaches.md) — *Принципи та підходи до проектування*
+4. [Platform Specific Test Automation](./02_automation_qa/04_Platform_Specific_Test_Automation.md) — *Автоматизація для конкретної платформи (.NET)*
+5. [Refactoring](./02_automation_qa/05_Refactoring.md) — *Рефакторинг тестового коду*
+6. [Test Automation Framework](./02_automation_qa/06_Test_Automation_Framework.md) — *Фреймворк для автоматизації тестування*
+7. [Test Automation Infrastructure](./02_automation_qa/07_Test_Automation_Infrastructure.md) — *Інфраструктура для автоматизації тестування*
+8. [Test Automation Patterns](./02_automation_qa/08_Test_Automation_Patterns.md) — *Шаблони для автоматизації тестування*
+9. [Version Control Systems](./02_automation_qa/09_Version_Control_Systems.md) — *Системи контролю версій (Git)*
+10. [Data Storages](./02_automation_qa/10_Data_Storages.md) — *Сховища даних та TDM*
+11. [SQL](./02_automation_qa/11_SQL.md) — *Найчастіше використовувані команди SQL*
+12. [SOLID](./02_automation_qa/12_SOLID.md) — *5 принципів ООП у C# / .NET*
 
 ### Senior AQA Consultant (Desktop / Electron / Windows)
 

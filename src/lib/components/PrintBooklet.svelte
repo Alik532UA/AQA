@@ -52,6 +52,7 @@
 						Automation QA (A):
 					</p>
 					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="6">
+						<li>Skills Cheatsheet</li>
 						<li>CI/CD Practices</li>
 						<li>Design Principles & Approaches</li>
 						<li>Platform Specific (.NET)</li>
@@ -69,7 +70,7 @@
 					<p class="font-bold text-emerald-800 mb-1 border-b border-emerald-300 pb-0.5">
 						Senior Consultant (C):
 					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="17">
+					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="18">
 						<li>Consulting Strategy & PoC</li>
 						<li>Electron vs Native Windows</li>
 						<li>Minimal Toolset Architecture</li>
@@ -85,7 +86,7 @@
 					<p class="font-bold text-sky-800 mb-1 border-b border-sky-300 pb-0.5">
 						Middle Flutter QA (F):
 					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="26">
+					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="27">
 						<li>Nayax Domain & Vending CRM</li>
 						<li>Flutter Architecture & QA Specifics</li>
 						<li>Android Testing & Studio Toolset</li>
@@ -101,7 +102,7 @@
 					<p class="font-bold text-purple-800 mb-1 border-b border-purple-300 pb-0.5">
 						C# Core & Advanced (.NET) (S):
 					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="35">
+					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="36">
 						<li>Типи даних & Базовий синтаксис</li>
 						<li>Керування потоком, цикли & Масиви</li>
 						<li>Методи, параметри & Рекурсія</li>

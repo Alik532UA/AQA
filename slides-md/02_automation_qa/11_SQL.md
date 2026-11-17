@@ -83,4 +83,4 @@ ORDER BY customers.name;
 
 ---
 
-[← Попередній: Data Storages](./09_Data_Storages.md) | [📑 До змісту](../README.md) | [Наступний: SOLID →](./11_SOLID.md)
+[← Попередній: Data Storages](./10_Data_Storages.md) | [📑 До змісту](../README.md) | [Наступний: SOLID →](./12_SOLID.md)

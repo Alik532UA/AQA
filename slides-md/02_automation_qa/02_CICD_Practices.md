@@ -64,4 +64,4 @@ CI/CD (Неперервна інтеграція та Неперервна до�
 
 ---
 
-[📑 До змісту](../README.md) | [Наступний: Design Principles & Approaches →](./02_Design_Principles_and_Approaches.md)
+[← Попередній: Skills Cheatsheet](./01_Skills_Cheatsheet.md) | [📑 До змісту](../README.md) | [Наступний: Design Principles & Approaches →](./03_Design_Principles_and_Approaches.md)

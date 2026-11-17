@@ -5,6 +5,113 @@ export const automationSlides: Slide[] = [
 	// AUTOMATION QA (A) SLIDES
 	// ==========================================
 	{
+		id: 'a-skills-cheatsheet',
+		category: 'A',
+		menuTitle: 'Skills Cheatsheet',
+		menuSub: 'Шпаргалка вмінь та стеку (Alik Zapolnov)',
+		layout: 'grid-3',
+		cards: [
+			{
+				title: '⚡ 30-сек Pitch & Автоматизація (AQA)',
+				contentHtml: `
+					<div class="mb-2 p-2 rounded bg-cyan-950/40 border border-cyan-500/30">
+						<p class="text-[11px] text-cyan-200 font-semibold mb-1">🎯 30-секундний бліц-вступ:</p>
+						<p class="text-[10px] text-slate-300 italic leading-snug">"Automation QA Engineer з 5+ роками загального досвіду в тестуванні, з яких 3+ роки — автоматизація. Мій основний фокус — <span class="term-tip" data-term="csharp">.NET C#</span> (<span class="term-tip" data-term="winappdriver">WinAppDriver</span>) для Desktop та <span class="term-tip" data-term="java">Java</span> (<span class="term-tip" data-term="appium">Appium</span>) для Mobile, а для Web — <span class="term-tip" data-term="playwright">Playwright</span> і <span class="term-tip" data-term="selenium">Selenium</span>. <span class="term-tip" data-term="greenfield">Greenfield</span>-досвід побудови QA з нуля, власні продукти та глибока AI-інтеграція."</p>
+					</div>
+
+					<h4 class="font-bold text-cyan-300 text-xs mb-1">Стек AQA (За спаданням пріоритету):</h4>
+					<ul class="space-y-1.5 text-[11px] text-slate-200">
+						<li>
+							<div class="flex items-center justify-between">
+								<strong class="text-white">🖥️ <span class="term-tip" data-term="csharp">.NET C#</span> Desktop</strong>
+								<span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70">Commercial (2+ роки / 29 міс)</span>
+							</div>
+							<p class="text-[10px] text-slate-400"><span class="term-tip" data-term="winappdriver">WinAppDriver</span>, <span class="term-tip" data-term="selenium">Selenium</span>. 3D-софт (стоматологія), <span class="term-tip" data-term="race_conditions">race conditions</span>, <span class="term-tip" data-term="memory_leaks">memory leaks</span>, <span class="term-tip" data-term="flaky_tests">flaky-тести</span>, відеозапис прогонів.</p>
+						</li>
+						<li>
+							<div class="flex items-center justify-between">
+								<strong class="text-white">📱 <span class="term-tip" data-term="java">Java</span> Mobile (Android/iOS)</strong>
+								<span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70">Commercial (6+ міс)</span>
+							</div>
+							<p class="text-[10px] text-slate-400"><span class="term-tip" data-term="appium">Appium (Inspector & Server)</span>, <span class="term-tip" data-term="selenium">Selenium</span>. <span class="term-tip" data-term="flutter">Flutter</span> Health App, реальні девайси, емулятори, <span class="term-tip" data-term="codemagic">Codemagic</span>, <span class="term-tip" data-term="firebase">Firebase</span>.</p>
+						</li>
+						<li>
+							<div class="flex items-center justify-between">
+								<strong class="text-white">🌐 <span class="term-tip" data-term="typescript">TypeScript</span> / JS Web</strong>
+								<span class="badge-tag badge-pet text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-600/70">Pet / Production</span>
+							</div>
+							<p class="text-[10px] text-slate-400"><span class="term-tip" data-term="playwright">Playwright</span>: 23 E2E автотести для MindStep, E2E для Adopt an Animal, <span class="term-tip" data-term="svelte">SvelteKit</span>.</p>
+						</li>
+						<li>
+							<div class="flex items-center justify-between">
+								<strong class="text-white">🌐 <span class="term-tip" data-term="csharp">.NET C#</span> Web</strong>
+								<span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70">Commercial (3 міс)</span>
+							</div>
+							<p class="text-[10px] text-slate-400"><span class="term-tip" data-term="selenium">Selenium WebDriver</span> (.NET Web).</p>
+						</li>
+						<li>
+							<div class="flex items-center justify-between">
+								<strong class="text-white">🏗️ <span class="term-tip" data-term="greenfield">Greenfield</span> & Solo QA</strong>
+								<span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70">Commercial</span>
+							</div>
+							<p class="text-[10px] text-slate-400">Побудова автотестів та процесів контролю якості з нуля за повної відсутності інфраструктури.</p>
+						</li>
+					</ul>
+				`
+			},
+			{
+				title: '🔍 Мануальне тестування & Мови коду',
+				contentHtml: `
+					<h4 class="font-bold text-cyan-300 text-xs mb-1">MQA & Платформи:</h4>
+					<ul class="space-y-1.5 text-[11px] text-slate-200 mb-2">
+						<li><strong class="text-white">Desktop (Windows):</strong> 3D-моделювання, алгоритми геометрії. <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white">Mobile (Android & iOS):</strong> нативні та кросплатформові додатки. <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white">Embedded / Hardware:</strong> військовий відеореєстратор з нуля: "залізо", прошивки на <span class="term-tip" data-term="c_lang">C</span>, SDK. <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white">Web & Back-Office:</strong> <span class="term-tip" data-term="sap_hybris">SAP Hybris</span> + React (ритейл), синхронізація 3+ систем, чек-листи 100+ пунктів. <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white">API Testing:</strong> REST API, <span class="term-tip" data-term="postman_insomnia">Postman</span>, <span class="term-tip" data-term="postman_insomnia">Insomnia</span>. <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white">Типи тестування:</strong> Functional (Regression, Sanity, Smoke, Integration) • Non-functional (Performance, Usability, i18n, Security).</li>
+					</ul>
+
+					<h4 class="font-bold text-cyan-300 text-xs mb-1">Мови програмування (За впевненістю):</h4>
+					<ol class="list-decimal list-inside space-y-1 text-[11px] text-slate-200">
+						<li><strong class="text-white"><span class="term-tip" data-term="csharp">C#</span></strong> — Desktop/Web AQA (.NET), Valheim BepInEx AI-модифікація. <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white"><span class="term-tip" data-term="java">Java</span></strong> — Mobile AQA (<span class="term-tip" data-term="appium">Appium</span>, <span class="term-tip" data-term="selenium">Selenium</span>). <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white"><span class="term-tip" data-term="typescript">TypeScript</span> / JS</strong> — <span class="term-tip" data-term="playwright">Playwright</span>, <span class="term-tip" data-term="svelte">Svelte 5 / SvelteKit</span>, React. <span class="badge-tag badge-pet text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-600/70 ml-1">Pet / Production</span></li>
+						<li><strong class="text-white"><span class="term-tip" data-term="c_lang">C</span></strong> — тестування вбудованого ПЗ / прошивок. <span class="badge-tag badge-commercial text-[9px] font-mono px-1.5 py-0.5 rounded bg-emerald-950 text-emerald-300 border border-emerald-600/70 ml-1">Commercial</span></li>
+						<li><strong class="text-white"><span class="term-tip" data-term="vbscript">VBScript</span></strong> — скрипти автоматизації та legacy-системи. <span class="badge-tag badge-legacy text-[9px] font-mono px-1.5 py-0.5 rounded bg-slate-900 text-slate-300 border border-slate-600/70 ml-1">Legacy</span></li>
+						<li><strong class="text-white"><span class="term-tip" data-term="godot_gdscript">GDScript (Godot)</span></strong> — 3D-рушій та інтерактивні резюме. <span class="badge-tag badge-pet text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-600/70 ml-1">Pet</span></li>
+					</ol>
+				`
+			},
+			{
+				title: '🤖 AI, Інструменти, Домени & Бонус',
+				contentHtml: `
+					<h4 class="font-bold text-cyan-300 text-xs mb-1">AI-інженерія & Агенти (Differentiator):</h4>
+					<ul class="space-y-1 text-[11px] text-slate-200 mb-2">
+						<li><strong class="text-white">AI CLI & IDE:</strong> <span class="term-tip" data-term="claude_code">Claude Code</span>, <span class="term-tip" data-term="antigravity">Antigravity IDE/CLI</span>, <span class="term-tip" data-term="gemini_cli">Gemini CLI</span>, <span class="term-tip" data-term="cursor_ide">Cursor IDE</span>. Прискорення створення автотестів у 2–3 рази. <span class="badge-tag badge-daily text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-600/70 ml-1">Daily</span></li>
+						<li><strong class="text-white">LLM API:</strong> Gemini, Groq, OpenAI, Ollama. <span class="term-tip" data-term="fsm_agents">FSM (автомати стану)</span> для NPC, збереження контексту. <span class="badge-tag badge-pet text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-600/70 ml-1">Production</span></li>
+						<li><strong class="text-white">STT & TTS:</strong> <span class="term-tip" data-term="groq_whisper">Groq Whisper STT</span> (розпізнавання) та <span class="term-tip" data-term="edge_tts">Edge TTS</span> (озвучка). <span class="badge-tag badge-pet text-[9px] font-mono px-1.5 py-0.5 rounded bg-purple-950 text-purple-300 border border-purple-600/70 ml-1">Production</span></li>
+					</ul>
+
+					<h4 class="font-bold text-cyan-300 text-xs mb-1">Бази даних, CI/CD & Менеджмент:</h4>
+					<ul class="space-y-0.5 text-[10px] text-slate-300 mb-2">
+						<li><strong>БД:</strong> <span class="term-tip" data-term="postgresql">PostgreSQL</span>, <span class="term-tip" data-term="firebase">Firebase/Firestore</span>, <span class="term-tip" data-term="hasura">Hasura (GraphQL)</span>.</li>
+						<li><strong>CI/CD:</strong> <span class="term-tip" data-term="codemagic">Codemagic</span>, Google Console, Git / GitHub Actions.</li>
+						<li><strong>Менеджмент:</strong> Jira, Confluence, <span class="term-tip" data-term="targetprocess">Targetprocess</span>, TestRail, Qase.</li>
+					</ul>
+
+					<h4 class="font-bold text-cyan-300 text-xs mb-1">Доменна експертиза:</h4>
+					<p class="text-[10px] text-slate-300 mb-2 leading-tight">Стоматологія / Dental 3D • Health Tech • Військові девайси / Hardware • Ритейл (<span class="term-tip" data-term="sap_hybris">SAP Hybris</span>) • GameDev & AI.</p>
+
+					<div class="p-1.5 rounded bg-slate-900/80 border border-slate-700/60">
+						<p class="text-[10px] text-amber-300 font-semibold">🎨 Бонус (Icebreaker):</p>
+						<p class="text-[10px] text-slate-400 leading-tight"><strong>Відеомонтаж (10+ років):</strong> Premiere Pro, After Effects (відеозапис багів, демо). • <strong>3D-друк:</strong> Blender, слайсери, обслуговування принтерів.</p>
+					</div>
+				`
+			}
+		]
+	},
+	{
 		id: 'a-cicd',
 		category: 'A',
 		menuTitle: 'CI/CD Practices',
@@ -50,7 +157,7 @@ export const automationSlides: Slide[] = [
 						<li><strong>Системи контролю версій:</strong> Git, SVN</li>
 						<li><strong>Сервери CI:</strong> Jenkins, GitLab CI/CD, CircleCI, Azure DevOps</li>
 						<li><strong>Контейнеризація та оркестрація:</strong> Docker, Kubernetes</li>
-						<li><strong>Інструменти тестування:</strong> NUnit, xUnit, Selenium, Playwright, Jest</li>
+						<li><strong>Інструменти тестування:</strong> NUnit, xUnit, <span class="term-tip" data-term="selenium">Selenium</span>, <span class="term-tip" data-term="playwright">Playwright</span>, Jest</li>
 						<li><strong>Інфраструктура як код:</strong> Terraform, Ansible</li>
 					</ul>
 
@@ -147,7 +254,7 @@ export const automationSlides: Slide[] = [
 
 					<h4 class="font-bold text-cyan-300 text-xs mb-1">Ключові аспекти:</h4>
 					<ul class="list-disc list-inside space-y-0.5 text-[11px] text-slate-200">
-						<li><strong>Вибір інструментів:</strong> NUnit, xUnit, MSTest, Selenium, Appium залежно від завдань.</li>
+						<li><strong>Вибір інструментів:</strong> NUnit, xUnit, MSTest, <span class="term-tip" data-term="selenium">Selenium</span>, <span class="term-tip" data-term="appium">Appium</span> залежно від завдань.</li>
 						<li><strong>Розуміння платформи:</strong> знання внутрішніх механізмів .NET, асинхронності, пам'яті.</li>
 						<li><strong>Написання тестів:</strong> чітка модульна структура і повторюваність.</li>
 						<li><strong>Інтеграція з CI/CD:</strong> безперервний прогін та зворотний зв'язок.</li>
@@ -159,9 +266,9 @@ export const automationSlides: Slide[] = [
 				contentHtml: `
 					<h4 class="font-bold text-cyan-300 text-xs mb-1">Приклади платформно-специфічних тестів для .NET:</h4>
 					<ul class="list-disc list-inside space-y-0.5 text-[11px] text-slate-200 mb-2">
-						<li><strong>Тестування веб-додатків:</strong> Selenium WebDriver, Playwright for .NET для автоматизації браузера.</li>
-						<li><strong>Тестування десктопних додатків:</strong> UI Automation, FlaUI, WinAppDriver для десктопного інтерфейсу.</li>
-						<li><strong>Тестування API:</strong> RestSharp, HttpClient, Postman для тестування REST API.</li>
+						<li><strong>Тестування веб-додатків:</strong> <span class="term-tip" data-term="selenium">Selenium WebDriver</span>, <span class="term-tip" data-term="playwright">Playwright</span> for .NET для автоматизації браузера.</li>
+						<li><strong>Тестування десктопних додатків:</strong> UI Automation, FlaUI, <span class="term-tip" data-term="winappdriver">WinAppDriver</span> для десктопного інтерфейсу.</li>
+						<li><strong>Тестування API:</strong> RestSharp, HttpClient, <span class="term-tip" data-term="postman_insomnia">Postman</span> для тестування REST API.</li>
 						<li><strong>Тестування баз даних:</strong> Entity Framework Core, Dapper для прямої перевірки даних.</li>
 					</ul>
 
@@ -259,8 +366,8 @@ export const automationSlides: Slide[] = [
 
 					<h4 class="font-bold text-cyan-300 text-xs mb-1">Популярні фреймворки та інструменти для .NET:</h4>
 					<ul class="list-disc list-inside space-y-0.5 text-[11px] text-slate-200 mb-2">
-						<li><strong>Playwright for .NET / Selenium WebDriver:</strong> для веб-тестування.</li>
-						<li><strong>Appium:</strong> для мобільного тестування (iOS, Android).</li>
+						<li><strong><span class="term-tip" data-term="playwright">Playwright</span> for .NET / <span class="term-tip" data-term="selenium">Selenium WebDriver</span>:</strong> для веб-тестування.</li>
+						<li><strong><span class="term-tip" data-term="appium">Appium</span>:</strong> для мобільного тестування (iOS, Android).</li>
 						<li><strong>NUnit / xUnit.net:</strong> потужні та сучасні тестові раннери.</li>
 						<li><strong>RestSharp / HttpClient:</strong> для перевірки API сервісів.</li>
 						<li><strong>Allure Report:</strong> наочна візуалізація результатів прогонів.</li>
