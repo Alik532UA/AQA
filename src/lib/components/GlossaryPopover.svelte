@@ -115,8 +115,9 @@
 		<div
 			class="mt-2.5 pt-1.5 border-t border-cyan-950/40 flex items-center justify-between text-[10px] text-slate-400 font-mono"
 		>
-			<span>{isPinned ? 'Клікніть поза вікном або Esc' : 'Клікніть на слово, щоб зафіксувати'}</span
-			>
+			<span>
+				{isPinned ? 'Клікніть поза вікном або Esc' : 'Клікніть на слово, щоб зафіксувати'}
+			</span>
 			<span class="text-cyan-500">AQA Cheatsheet</span>
 		</div>
 	</div>

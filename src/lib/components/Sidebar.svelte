@@ -282,8 +282,9 @@
 					<p class="font-bold text-white text-xs">Skills Cheatsheet</p>
 					<span
 						class="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-950 text-cyan-300 border border-cyan-500/40"
-						>CV</span
 					>
+						CV
+					</span>
 				</div>
 				<p class="text-slate-400 text-[10px]">Шпаргалка вмінь та стеку</p>
 			</button>
