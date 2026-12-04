@@ -17,7 +17,7 @@
 | **Хостинг та деплой**    | GitHub Pages (`@sveltejs/adapter-static`), fallback: `404.html`                                                | `vite.config.ts`, `.github/workflows/`       |
 | **Імпорти модулів**      | Subpath-імпорти: `#lib/*` (сумісність із `$lib/*`)                                                             | `package.json` (`imports`), `tsconfig`       |
 | **Архітектура стану**    | `PresentationController` (Svelte 5 `$state`, `$derived`, a11y ARIA-live)                                       | `src/lib/controllers/presentation.svelte.ts` |
-| **Сховище даних**        | Безпечний фасад `storage` з ізольованим простором імен `aqa_` (STORAGE-NAMESPACE-v10)                          | `src/lib/services/storage.ts`                |
+| **Сховище даних**        | Безпечний фасад `storage` з префіксами `aqa_` / `aqa-dev_` (STORAGE-NAMESPACE-v10)                             | `src/lib/services/storage.ts`                |
 | **Категорії матеріалів** | 5 модульних розділів: `manual.ts`, `automation.ts`, `consultant.ts`, `flutter.ts`, `csharp.ts`                 | `src/lib/data/categories/`                   |
 | **Експорт слайдів**      | Markdown генератор для конспекту та друку                                                                      | `scripts/export_all_slides.js`               |
 | **Безпека XSS**          | Суворе HTML-екранування `escapeHtml()` перед підсвіткою пошуку                                                 | `src/lib/components/Card.svelte`             |
@@ -56,18 +56,19 @@
 
 Сайт розміщено на спільному домені `alik532ua.github.io`, тому всі ключі веб-сховища мають суворий ізольований префікс:
 
-- **Префікс сховища**: `aqa_`
+- **Production-префікс**: `aqa_`
+- **Dev-префікс**: `aqa-dev_`
 
 ### Реєстр ключів сховища:
 
-| Ключ (без префікса) | Повний ключ у сховищі   | Призначення                         | Дозволені значення                |
-| :------------------ | :---------------------- | :---------------------------------- | :-------------------------------- |
-| `active_category`   | `aqa_active_category`   | Остання обрана категорія підготовки | `'M' \| 'A' \| 'C' \| 'F' \| 'S'` |
-| `font_scale`        | `aqa_font_scale`        | Масштаб шрифту презентації          | Число від 75 до 140               |
-| `sidebar_collapsed` | `aqa_sidebar_collapsed` | Стан бічного навігаційного меню     | `'true' \| 'false'`               |
+| Логічний ключ       | Production-ключ         | Dev-ключ                    | Призначення                         | Дозволені значення                |
+| :------------------ | :---------------------- | :-------------------------- | :---------------------------------- | :-------------------------------- |
+| `active_category`   | `aqa_active_category`   | `aqa-dev_active_category`   | Остання обрана категорія підготовки | `'M' \| 'A' \| 'C' \| 'F' \| 'S'` |
+| `font_scale`        | `aqa_font_scale`        | `aqa-dev_font_scale`        | Масштаб шрифту презентації          | Число від 75 до 140               |
+| `sidebar_collapsed` | `aqa_sidebar_collapsed` | `aqa-dev_sidebar_collapsed` | Стан бічного навігаційного меню     | `'true' \| 'false'`               |
 
-- Прямий доступ до `localStorage` поза фасадом `src/lib/services/storage.ts` заборонено (STORAGE-NAMESPACE § 4).
-- Метод `storage.clear()` очищує виключно власні ключі з префіксом `aqa_` (STORAGE-NAMESPACE § 3).
+- Прямий доступ до `localStorage`/`sessionStorage` поза фасадом `src/lib/services/storage.ts` заборонений ESLint (STORAGE-NAMESPACE § 4).
+- Метод `storage.clear()` очищує виключно власні ключі з активним префіксом (STORAGE-NAMESPACE § 3).
 
 ---
 
@@ -108,7 +109,7 @@
 - **Межа помилок (`<svelte:boundary>`)**: Усі слайди та компоненти у `src/routes/+layout.svelte` огорнуті в `<svelte:boundary>`, що запобігає білому екрану смерті при збоях рендерингу складного HTML.
 - **Резервний компонент (`ErrorFallback.svelte`)**: Дозволяє миттєво перезапустити рендеринг слайда однією кнопкою.
 - **Сторінка помилок (`src/routes/+error.svelte`)**: Фірмовий неоновий екран зі статусом помилки та поверненням до дашборду.
-- **Клієнтський перехоплювач (`src/hooks.client.ts`)**: Автоматично вирішує проблему застарілих чанків збірки після нового деплою.
+- **Клієнтський перехоплювач (`src/hooks.client.ts`)**: Автоматично вирішує проблему застарілих чанків збірки після нового деплою; маркер вкладки зберігається через `sessionStore` під активним префіксом.
 
 ---
 

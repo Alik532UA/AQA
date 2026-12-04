@@ -1,3 +1,5 @@
+import { sessionStore } from '#lib/services/storage.js';
+
 export const handleError = ({
 	error,
 	event,
@@ -18,9 +20,9 @@ export const handleError = ({
 			error.message.includes('Failed to fetch dynamically imported module') ||
 			error.message.includes('Importing a module script failed'))
 	) {
-		const key = 'aqa_chunk_reload';
-		if (!sessionStorage.getItem(key)) {
-			sessionStorage.setItem(key, '1');
+		const key = 'chunk_reload';
+		if (!sessionStore.get(key)) {
+			sessionStore.set(key, '1');
 			window.location.reload();
 			return;
 		}

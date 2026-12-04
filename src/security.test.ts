@@ -63,7 +63,7 @@ describe('Security Baseline (SECURITY-v10 & CSP-v10)', () => {
 	});
 
 	it('захищає збереження Web Storage ізольованим префіксом aqa_', () => {
-		expect(STORAGE_PREFIX).toBe('aqa_');
+		expect(STORAGE_PREFIX).toBe(import.meta.env.DEV ? 'aqa-dev_' : 'aqa_');
 		expect(STORAGE_PREFIX.endsWith('_')).toBe(true);
 	});
 });
