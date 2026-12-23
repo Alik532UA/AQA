@@ -138,6 +138,16 @@
 			return;
 		}
 
+		// Ctrl+F, Alt+← — це браузер, а не презентація.
+		if (e.ctrlKey || e.metaKey || e.altKey) return;
+
+		// Пробіл натискає кнопку у фокусі, стрілки рухають вибір у списку.
+		const ownsKey =
+			e.key === ' '
+				? 'button, a, summary, [role="button"], select, [contenteditable]'
+				: 'select, [contenteditable]';
+		if (target.closest?.(ownsKey)) return;
+
 		if (e.key === '[' || e.key === ']') {
 			e.preventDefault();
 			toggleSidebarCollapse();

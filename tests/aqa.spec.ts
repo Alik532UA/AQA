@@ -98,4 +98,31 @@ test.describe('AQA Interview Dashboard E2E', () => {
 
 		expect(accessibilityScanResults.violations).toEqual([]);
 	});
+
+	test('пробіл натискає кнопку у фокусі, а не гортає слайд', async ({ page }) => {
+		await page.goto('/');
+		await page.waitForLoadState('networkidle');
+		const start = await page.title();
+
+		await page.locator('button[title^="Збільшити шрифт"]').focus();
+		await page.keyboard.press(' ');
+		await expect(page).toHaveTitle(start);
+
+		await page.locator('button[title^="Наступний слайд"]').focus();
+		await page.keyboard.press(' ');
+		await expect(page).not.toHaveTitle(start);
+
+		// Поза кнопками пробіл гортає, як і раніше, а Ctrl+F лишається браузеру.
+		await page.keyboard.press('ArrowLeft');
+		await expect(page).toHaveTitle(start);
+		await page.evaluate(() => (document.activeElement as HTMLElement).blur());
+		await page.keyboard.press(' ');
+		await expect(page).not.toHaveTitle(start);
+		await page.evaluate(() =>
+			document.body.dispatchEvent(
+				new KeyboardEvent('keydown', { key: 'f', ctrlKey: true, bubbles: true })
+			)
+		);
+		expect(await page.evaluate(() => document.fullscreenElement)).toBeNull();
+	});
 });
