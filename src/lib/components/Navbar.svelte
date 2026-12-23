@@ -78,7 +78,7 @@
 					value={searchQuery}
 					oninput={(e) => onSearchChange(e.currentTarget.value)}
 					placeholder="Швидкий пошук за темою, терміном чи кодом (наприклад: BVA, STLC, SOLID, Git)..."
-					class="w-full pl-10 pr-9 py-2 rounded-xl bg-[#0a101d] border border-cyan-500/40 text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/30 transition-all font-sans"
+					class="w-full pl-10 pr-9 py-2 rounded-xl bg-[#0a101d] border border-cyan-500/40 text-base md:text-sm text-slate-100 placeholder-slate-400 focus:outline-none focus:border-cyan-400 focus:ring-2 focus:ring-cyan-500/30 transition-all font-sans"
 				/>
 				{#if searchQuery}
 					<button

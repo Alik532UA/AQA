@@ -267,7 +267,7 @@
 						}}
 						oninput={(e) => handleSearchInput(e.currentTarget.value)}
 						placeholder="Швидкий пошук (BVA, STLC, SOLID, Git, SQL)..."
-						class="w-full pl-8 pr-7 py-1 text-xs rounded-lg bg-[#070d18] border border-cyan-900 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-400 font-sans"
+						class="w-full pl-8 pr-7 py-1 text-base md:text-xs rounded-lg bg-[#070d18] border border-cyan-900 focus:border-cyan-400 focus:outline-none focus:ring-1 focus:ring-cyan-400 text-white placeholder-slate-400 font-sans"
 					/>
 					{#if searchQuery}
 						<button
