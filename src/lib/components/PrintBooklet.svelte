@@ -1,11 +1,22 @@
 <script lang="ts">
 	import type { Slide } from '#lib/data/slidesData';
+	import { buildBookletContents } from '#lib/data/bookletContents';
 
 	interface Props {
 		slides: Slide[];
 	}
 
 	let { slides }: Props = $props();
+
+	const groupHeadings: Record<Slide['category'], { label: string; color: string }> = {
+		M: { label: 'Manual QA (M)', color: 'text-slate-900 border-slate-300' },
+		A: { label: 'Automation QA (A)', color: 'text-slate-900 border-slate-300' },
+		C: { label: 'Senior Consultant (C)', color: 'text-emerald-800 border-emerald-300' },
+		F: { label: 'Middle Flutter QA (F)', color: 'text-sky-800 border-sky-300' },
+		S: { label: 'C# Core & Advanced (.NET) (S)', color: 'text-purple-800 border-purple-300' }
+	};
+
+	let contents = $derived(buildBookletContents(slides));
 </script>
 
 <div class="print-booklet-container hidden print:block bg-white text-black p-4">
@@ -35,88 +46,18 @@
 				Зміст друкованого буклету
 			</h3>
 			<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4 text-[11px]">
-				<div>
-					<p class="font-bold text-slate-900 mb-1 border-b border-slate-300 pb-0.5">
-						Manual QA (M):
-					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700">
-						<li>Основи тестування & STLC</li>
-						<li>Види (типи) тестування</li>
-						<li>V&V, Техніки, Severity/Priority</li>
-						<li>Test Case, Bug Report, Дефекти</li>
-						<li>Рівні тестування</li>
-					</ol>
-				</div>
-				<div>
-					<p class="font-bold text-slate-900 mb-1 border-b border-slate-300 pb-0.5">
-						Automation QA (A):
-					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="6">
-						<li>Skills Cheatsheet</li>
-						<li>CI/CD Practices</li>
-						<li>Design Principles & Approaches</li>
-						<li>Platform Specific (.NET)</li>
-						<li>Refactoring</li>
-						<li>Test Automation Framework</li>
-						<li>Infrastructure</li>
-						<li>Test Automation Patterns</li>
-						<li>Version Control Systems (Git)</li>
-						<li>Data Storages & TDM</li>
-						<li>SQL Commands</li>
-						<li>SOLID Principles</li>
-					</ol>
-				</div>
-				<div>
-					<p class="font-bold text-emerald-800 mb-1 border-b border-emerald-300 pb-0.5">
-						Senior Consultant (C):
-					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="18">
-						<li>Consulting Strategy & PoC</li>
-						<li>Electron vs Native Windows</li>
-						<li>Minimal Toolset Architecture</li>
-						<li>Visual Regression & OCR</li>
-						<li>Upgrades, Installers & Services</li>
-						<li>Multi-Monitor & DPI Matrix</li>
-						<li>CI/CD on Windows Runners</li>
-						<li>Architecture & Handover</li>
-						<li>Senior Consultant Interview Q&A</li>
-					</ol>
-				</div>
-				<div>
-					<p class="font-bold text-sky-800 mb-1 border-b border-sky-300 pb-0.5">
-						Middle Flutter QA (F):
-					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="27">
-						<li>Nayax Domain & Vending CRM</li>
-						<li>Flutter Architecture & QA Specifics</li>
-						<li>Android Testing & Studio Toolset</li>
-						<li>iOS Testing & Xcode Toolset</li>
-						<li>Client-Server, Postman & Sniffing</li>
-						<li>Mobile Test Design & Matrix</li>
-						<li>QA Process: Jira, Xray & Git</li>
-						<li>Performance Testing & Profiling</li>
-						<li>Nayax Middle QA Interview Q&A</li>
-					</ol>
-				</div>
-				<div>
-					<p class="font-bold text-purple-800 mb-1 border-b border-purple-300 pb-0.5">
-						C# Core & Advanced (.NET) (S):
-					</p>
-					<ol class="list-decimal list-inside space-y-0.5 text-slate-700" start="36">
-						<li>Типи даних & Базовий синтаксис</li>
-						<li>Керування потоком, цикли & Масиви</li>
-						<li>Методи, параметри & Рекурсія</li>
-						<li>Value vs Reference & Null</li>
-						<li>4 Принципи ООП (Фундамент)</li>
-						<li>ООП: Класи, Конструктори & Властивості</li>
-						<li>static, const vs readonly & Extension</li>
-						<li>Наслідування, Поліморфізм & Інтерфейси</li>
-						<li>Пам'ять CLR, GC & Рівність</li>
-						<li>Generics, Делегати, Події & Лямбди</li>
-						<li>Колекції, Обробка винятків & LINQ</li>
-						<li>Асинхронність & Reflection для AQA</li>
-					</ol>
-				</div>
+				{#each contents as group (group.category)}
+					<div>
+						<p class="font-bold mb-1 border-b pb-0.5 {groupHeadings[group.category].color}">
+							{groupHeadings[group.category].label}:
+						</p>
+						<ol class="list-decimal list-inside space-y-0.5 text-slate-700">
+							{#each group.entries as entry (entry.number)}
+								<li value={entry.number}>{entry.title}</li>
+							{/each}
+						</ol>
+					</div>
+				{/each}
 			</div>
 		</div>
 
