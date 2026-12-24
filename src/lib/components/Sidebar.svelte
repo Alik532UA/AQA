@@ -42,9 +42,11 @@
 
 <!-- Sidebar Container -->
 <aside
-	class="fixed top-0 bottom-0 left-0 z-50 w-72 md:w-80 bg-black border-r border-cyan-950 flex flex-col justify-between transition-transform duration-300 ease-in-out {isCollapsed
-		? 'lg:-translate-x-full'
-		: 'lg:translate-x-0'} {isMobileOpen ? 'translate-x-0' : '-translate-x-full'}"
+	class="fixed top-0 bottom-0 left-0 z-50 w-72 md:w-80 bg-black border-r border-cyan-950 flex flex-col justify-between transition-[translate,visibility] duration-300 ease-in-out {isCollapsed
+		? 'lg:-translate-x-full lg:invisible'
+		: 'lg:translate-x-0 lg:visible'} {isMobileOpen
+		? 'translate-x-0 visible'
+		: '-translate-x-full invisible'}"
 >
 	<!-- Top M / A / C Mode Switcher Bar -->
 	<div class="p-3 border-b border-cyan-950/60 bg-black relative">

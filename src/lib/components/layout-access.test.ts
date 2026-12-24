@@ -11,4 +11,12 @@ describe('Доступність вмісту на екрані', () => {
 		expect(viewport).toContain('overflow-y-auto');
 		expect(viewport).not.toContain('overflow-hidden');
 	});
+
+	it('сховане бічне меню не ловить фокус клавіатури', () => {
+		const aside = read('Sidebar.svelte').match(/<aside[\s\S]*?\n>/)?.[0];
+		expect(aside).toContain("'lg:-translate-x-full lg:invisible'");
+		expect(aside).toContain("'lg:translate-x-0 lg:visible'");
+		expect(aside).toContain("'translate-x-0 visible'");
+		expect(aside).toContain("'-translate-x-full invisible'");
+	});
 });
