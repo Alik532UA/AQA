@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { resolve } from '$app/paths';
 	import { page } from '$app/state';
 </script>
 
@@ -18,7 +19,7 @@
 			{page.error?.message || 'Будь ласка, оберіть іншу тему у бічному меню дашборду.'}
 		</p>
 		<a
-			href="/"
+			href={resolve('/')}
 			class="inline-block px-6 py-2.5 rounded-xl bg-cyan-500 text-[#050a12] font-semibold hover:bg-cyan-400 transition-colors cursor-pointer"
 		>
 			Повернутися до дашборду

@@ -4,6 +4,13 @@ import { readFileSync } from 'node:fs';
 
 const read = (file: string) => readFileSync(`src/routes/${file}`, 'utf8').replace(/\r\n/g, '\n');
 
+describe('Сторінка помилки', () => {
+	it('повертає до дашборду під /AQA, а не в корінь спільного домену', () => {
+		expect(read('+error.svelte')).toContain("href={resolve('/')}");
+		expect(read('+error.svelte')).not.toMatch(/href="\//);
+	});
+});
+
 describe('Посилання «Перейти до вмісту» (A11Y-SKIP-LINK)', () => {
 	const markup = read('+layout.svelte')
 		.split('</svelte:head>')[1]
