@@ -14,30 +14,20 @@
 
 ### Стек AQA (За спаданням пріоритету):
 
-**🖥️ .NET C# Desktop**
-Commercial (2+ роки / 29 міс)
+- **🖥️ .NET C# Desktop** Commercial (2+ роки / 29 міс)
+  - WinAppDriver, Selenium. 3D-софт (стоматологія), race conditions, memory leaks, flaky-тести, відеозапис прогонів.
 
-WinAppDriver, Selenium. 3D-софт (стоматологія), race conditions, memory leaks, flaky-тести, відеозапис прогонів.
+- **📱 Java Mobile (Android/iOS)** Commercial (6+ міс)
+  - Appium (Inspector & Server), Selenium. Flutter Health App, реальні девайси, емулятори, Codemagic, Firebase.
 
-**📱 Java Mobile (Android/iOS)**
-Commercial (6+ міс)
+- **🌐 TypeScript / JS Web** Pet / Production
+  - Playwright: 23 E2E автотести для MindStep, E2E для Adopt an Animal, SvelteKit.
 
-Appium (Inspector & Server), Selenium. Flutter Health App, реальні девайси, емулятори, Codemagic, Firebase.
+- **🌐 .NET C# Web** Commercial (3 міс)
+  - Selenium WebDriver (.NET Web).
 
-**🌐 TypeScript / JS Web**
-Pet / Production
-
-Playwright: 23 E2E автотести для MindStep, E2E для Adopt an Animal, SvelteKit.
-
-**🌐 .NET C# Web**
-Commercial (3 міс)
-
-Selenium WebDriver (.NET Web).
-
-**🏗️ Greenfield & Solo QA**
-Commercial
-
-Побудова автотестів та процесів контролю якості з нуля за повної відсутності інфраструктури.
+- **🏗️ Greenfield & Solo QA** Commercial
+  - Побудова автотестів та процесів контролю якості з нуля за повної відсутності інфраструктури.
 
 ---
 

@@ -40,14 +40,11 @@ public T InitPage<T>() where T : BasePage, new() {
 
 **Action<T1, T2...>:**
 Приймає аргументи і **НЕ повертає значення (void)**.
-
 `Action<string> log = msg => Console.WriteLine(msg);`
 
 **Func<T1, T2..., TResult>:**
 Приймає аргументи та **ОБОВ'ЯЗКОВО повертає результат** (останній тип у списку generics).
-
 `Func<int, int, bool> isGreater = (a, b) => a > b;`
-
 *Multicast з Func:* при ланцюжку (`+=`) повертається результат **лише останнього** методу.
 
 ### Події (Events) та їх безпечний виклик:

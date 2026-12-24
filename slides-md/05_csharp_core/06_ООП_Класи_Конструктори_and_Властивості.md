@@ -57,7 +57,6 @@ public class BasePage {
 
 **record (C# 9+):**
 Тип для незмінних DTO та тестових даних. За замовчуванням має порівняння за значенням (Value Equality), авто-генеровані `ToString()`, `GetHashCode()` та підтримку неруйнівного копіювання з модифікацією `with`:
-
 `var updatedUser = user with { Role = "QA Lead" };`
 
 ---

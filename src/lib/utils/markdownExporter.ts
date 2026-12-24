@@ -26,7 +26,7 @@ function convertTablesToMarkdown(html: string): string {
 					.replace(/<b[^>]*>(.*?)<\/b>/gi, '**$1**')
 					.replace(/<em[^>]*>(.*?)<\/em>/gi, '*$1*')
 					.replace(/<code[^>]*>(.*?)<\/code>/gi, '`$1`')
-					.replace(/<[^>]+>/g, '')
+					.replace(/<\/?[a-z][^>]*>/gi, '')
 					.replace(/\s+/g, ' ')
 					.trim();
 				cells.push(cellText);
@@ -59,6 +59,22 @@ function convertTablesToMarkdown(html: string): string {
 
 		return '\n\n' + lines.join('\n') + '\n\n';
 	});
+}
+
+/** Marks an indented line, so that the later trim of every line keeps its indent. */
+const NESTED = '\u0001';
+
+/** Converts the inside of <li>, which may span lines and hold paragraphs, to a list item. */
+function listItem(inner: string): string {
+	const [first = '', ...rest] = inner
+		.replace(/\s+/g, ' ')
+		.replace(/<\/?(?:p|div|br)\b[^>]*>/gi, '\n')
+		.split('\n')
+		.map((line) => line.trim())
+		.filter(Boolean);
+	return [`- ${first}`, ...rest.map((line) => `${NESTED}- ${line.replace(/^•\s*/, '')}`)]
+		.join('\n')
+		.concat('\n');
 }
 
 /**
@@ -101,6 +117,8 @@ export function slideToMarkdown(slide: Slide): string {
 				const langMatch = codeInner.match(/<code[^>]*class=["'][^"']*language-([a-z0-9_-]+)/i);
 				if (langMatch) {
 					lang = langMatch[1];
+				} else if (/^\s*(?:SELECT|INSERT|UPDATE|DELETE|CREATE|ALTER|DROP)\b/.test(codeInner)) {
+					lang = 'sql';
 				} else if (slide.category === 'S' || slide.category === 'A') {
 					lang = 'csharp';
 				} else if (slide.category === 'F') {
@@ -121,17 +139,20 @@ export function slideToMarkdown(slide: Slide): string {
 				// Inline code
 				.replace(/<code[^>]*>(.*?)<\/code>/gi, '`$1`')
 				// Lists
-				.replace(/<li[^>]*>(.*?)<\/li>/gi, '- $1\n')
+				.replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_match, inner) => listItem(inner))
 				.replace(/<\/ul>/gi, '\n')
 				.replace(/<\/ol>/gi, '\n')
 				// Paragraphs, divs & breaks
-				.replace(/<p[^>]*>(.*?)<\/p>/gi, '$1\n\n')
+				.replace(
+					/<p\b[^>]*>([\s\S]*?)<\/p>/gi,
+					(_match, inner) => `${inner.replace(/\s+/g, ' ').trim()}\n\n`
+				)
 				.replace(/<div[^>]*>/gi, '\n')
 				.replace(/<\/div>/gi, '\n')
 				.replace(/<br\s*\/?>/gi, '\n')
 				.replace(/<hr\s*\/?>/gi, '\n---\n\n')
 				// Remove remaining tags
-				.replace(/<[^>]+>/g, '')
+				.replace(/<\/?[a-z][^>]*>/gi, '')
 				// Decode HTML entities
 				.replace(/&nbsp;/g, ' ')
 				.replace(/&amp;/g, '&')
@@ -155,6 +176,7 @@ export function slideToMarkdown(slide: Slide): string {
 				})
 				.join('\n')
 				.replace(/\n{3,}/g, '\n\n')
+				.replaceAll(NESTED, '  ')
 				.trim();
 
 			md += text;

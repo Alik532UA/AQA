@@ -12,7 +12,7 @@
 
 **CREATE TABLE:** Створити нову таблицю
 
-```csharp
+```sql
 CREATE TABLE customers (
     id INT PRIMARY KEY,
     name VARCHAR(50),
@@ -22,13 +22,13 @@ CREATE TABLE customers (
 
 **ALTER TABLE:** Змінити структуру таблиці
 
-```csharp
+```sql
 ALTER TABLE customers ADD COLUMN phone VARCHAR(20);
 ```
 
 **DROP TABLE:** Видалити таблицю
 
-```csharp
+```sql
 DROP TABLE customers;
 ```
 
@@ -36,26 +36,26 @@ DROP TABLE customers;
 
 **SELECT:** Вибрати дані з таблиці
 
-```csharp
+```sql
 SELECT * FROM customers;
 ```
 
 **INSERT INTO:** Вставити новий запис
 
-```csharp
+```sql
 INSERT INTO customers (name, email) 
 VALUES ('John Doe', 'john@example.com');
 ```
 
 **UPDATE:** Оновити існуючі записи
 
-```csharp
+```sql
 UPDATE customers SET email = 'new@mail.com' WHERE id = 1;
 ```
 
 **DELETE FROM:** Видалити записи
 
-```csharp
+```sql
 DELETE FROM customers WHERE id = 1;
 ```
 
@@ -73,7 +73,7 @@ DELETE FROM customers WHERE id = 1;
 
 ### Приклад більш складного запиту на співбесіді:
 
-```csharp
+```sql
 SELECT customers.name, orders.order_date
 FROM customers
 INNER JOIN orders ON customers.id = orders.customer_id

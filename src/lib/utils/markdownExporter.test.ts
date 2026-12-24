@@ -48,6 +48,32 @@ describe('Markdown Exporter Utility', () => {
 		expect(md).toContain('{ name }');
 	});
 
+	const exportHtml = (contentHtml: string) =>
+		slideToMarkdown({ ...mockSlide, category: 'A', cards: [{ contentHtml }] });
+
+	it('не губить пункти списку, записані на кількох рядках', () => {
+		const md = exportHtml(`<ul>
+			<li>
+				<strong>Smoke</strong>
+				<p>• швидка перевірка</p>
+				<p>• після збірки</p>
+			</li>
+			<li>Довгий пункт
+				на два рядки</li>
+		</ul>`);
+		expect(md).toContain('- **Smoke**\n  - швидка перевірка\n  - після збірки\n');
+		expect(md).toContain('- Довгий пункт на два рядки');
+	});
+
+	it('не ковтає текст після знака «менше»', () => {
+		const md = exportHtml('<p>Cold (< 2с), Warm (< 1с)</p><p>далі</p>');
+		expect(md).toContain('Cold (< 2с), Warm (< 1с)');
+	});
+
+	it('підписує SQL як sql, а не csharp', () => {
+		expect(exportHtml('<pre>SELECT * FROM customers;</pre>')).toContain('```sql\nSELECT');
+	});
+
 	it('коректно перетворює HTML таблиці на Markdown таблиці та підставляє csharp у блоки коду', () => {
 		const md = slideToMarkdown(mockSlide);
 		expect(md).toContain('| Параметр | Значення |');
