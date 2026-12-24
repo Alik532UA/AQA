@@ -177,7 +177,7 @@
 <div
 	role="region"
 	aria-label="Слайд презентації"
-	class="slide-viewport h-full flex flex-col justify-between p-2 lg:p-3 overflow-y-auto xl:overflow-hidden select-text transition-all duration-150"
+	class="slide-viewport h-full flex flex-col justify-between p-2 lg:p-3 overflow-y-auto select-text transition-all duration-150"
 	style="--font-scale: {fontScale / 100}; font-size: calc(12px * var(--font-scale, 1));"
 	onmouseover={handlePointerOver}
 	onmouseout={handlePointerOut}
