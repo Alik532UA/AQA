@@ -5,6 +5,7 @@
 	import SlideView from '#lib/components/SlideView.svelte';
 	import PrintBooklet from '#lib/components/PrintBooklet.svelte';
 	import { slideToMarkdown } from '#lib/utils/markdownExporter';
+	import { isVerticalKey, scrollSlide } from '#lib/utils/slideScroll';
 	import { shortcutKey } from '#lib/utils/shortcutKey';
 	import { presentation, type CategoryKey } from '#lib/controllers/presentation.svelte';
 	import {
@@ -151,6 +152,16 @@
 			e.preventDefault();
 			toggleSidebarCollapse();
 			return;
+		}
+
+		// Довгий слайд спершу прокручується, а гортається лише з краю. Затиснута клавіша
+		// на краю зупиняється, щоб не проскочити далі, ніж людина встигла прочитати.
+		if (isVerticalKey(e.key)) {
+			const viewport = document.querySelector('.slide-viewport');
+			if ((viewport && scrollSlide(viewport, e.key)) || e.repeat) {
+				e.preventDefault();
+				return;
+			}
 		}
 
 		if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {

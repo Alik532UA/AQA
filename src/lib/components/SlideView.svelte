@@ -20,10 +20,13 @@
 	let closeTimeout: ReturnType<typeof setTimeout> | null = null;
 	let openTimeout: ReturnType<typeof setTimeout> | null = null;
 
-	// Reset tooltip when slide changes
+	let viewportElem = $state<HTMLElement | null>(null);
+
+	// Reset tooltip and scroll position when slide changes
 	$effect(() => {
 		const _ = slide.id;
 		closePopover();
+		if (viewportElem) viewportElem.scrollTop = 0;
 	});
 
 	function closePopover() {
@@ -175,6 +178,7 @@
 <!-- svelte-ignore a11y_click_events_have_key_events -->
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div
+	bind:this={viewportElem}
 	role="region"
 	aria-label="Слайд презентації"
 	class="slide-viewport h-full flex flex-col justify-between p-2 lg:p-3 overflow-y-auto select-text transition-all duration-150"
