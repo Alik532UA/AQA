@@ -44,6 +44,17 @@ describe('PresentationController (Architecture & State)', () => {
 		expect(ctrl.announcement).toBe('Пошук очищено');
 	});
 
+	it('після вибору результату список ховається і знову відкривається з новим запитом', () => {
+		ctrl.setSearch('STLC');
+		ctrl.openSearchResult('a-sql');
+		expect(ctrl.currentSlide.id).toBe('a-sql');
+		expect(ctrl.showSearchResults).toBe(false);
+		expect(ctrl.searchQuery).toBe('STLC');
+
+		ctrl.setSearch('STLC S');
+		expect(ctrl.showSearchResults).toBe(true);
+	});
+
 	it('змінює масштаб шрифту в межах 75%-140%', () => {
 		ctrl.changeFontScale(10);
 		expect(ctrl.fontScale).toBe(110);

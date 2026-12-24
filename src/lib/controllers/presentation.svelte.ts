@@ -134,6 +134,17 @@ export class PresentationController {
 		this.announcement = 'Пошук очищено';
 	}
 
+	/** Ховає список, але лишає запит: наступна літера знову його відкриє. */
+	closeSearchResults(): void {
+		this.showSearchResults = false;
+	}
+
+	/** Відкриває слайд зі списку результатів і ховає сам список. */
+	openSearchResult(id: string): void {
+		this.selectSlide(id);
+		this.closeSearchResults();
+	}
+
 	toggleSidebarCollapse(): void {
 		this.isSidebarCollapsed = !this.isSidebarCollapsed;
 		storage.set('sidebar_collapsed', String(this.isSidebarCollapsed));

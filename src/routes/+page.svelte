@@ -102,7 +102,7 @@
 	}
 
 	function closeSearchResults() {
-		presentation.showSearchResults = false;
+		presentation.closeSearchResults();
 	}
 
 	function toggleFullscreen() {
@@ -302,10 +302,7 @@
 						{#each matchingSlides as match}
 							<button
 								type="button"
-								onclick={() => {
-									selectSlide(match.id);
-									showSearchResults = false;
-								}}
+								onclick={() => presentation.openSearchResult(match.id)}
 								class="w-full text-left px-2.5 py-1.5 rounded-lg text-xs hover:bg-cyan-950/60 hover:text-cyan-300 flex items-center justify-between transition-colors cursor-pointer {match.id ===
 								activeSlideId
 									? 'bg-cyan-900/40 text-cyan-200 border border-cyan-600/50'
