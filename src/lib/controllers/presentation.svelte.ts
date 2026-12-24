@@ -4,6 +4,20 @@
  */
 import { slidesData, type Slide } from '../data/slidesData.js';
 import { storage } from '../services/storage.js';
+import { htmlToText } from '../utils/searchText.js';
+
+/** Видимий текст карток, малими літерами; рахується один раз на слайд. */
+const cardTextCache = new Map<string, string[]>();
+function cardTexts(slide: Slide): string[] {
+	let texts = cardTextCache.get(slide.id);
+	if (!texts) {
+		texts = slide.cards.flatMap((c) =>
+			[c.title ?? '', htmlToText(c.contentHtml ?? '')].map((t) => t.toLowerCase())
+		);
+		cardTextCache.set(slide.id, texts);
+	}
+	return texts;
+}
 
 export type CategoryKey = 'M' | 'A' | 'C' | 'F' | 'S';
 
@@ -61,17 +75,12 @@ export class PresentationController {
 	}
 
 	get matchingSlides(): Slide[] {
-		const q = this.searchQuery.toLowerCase().trim();
+		const q = this.searchQuery.toLowerCase().trim().replace(/\s+/g, ' ');
 		if (!q) return [];
 		return slidesData.filter((slide) => {
 			const inTitle = slide.menuTitle.toLowerCase().includes(q);
 			const inSub = slide.menuSub?.toLowerCase().includes(q) ?? false;
-			const inCards = slide.cards.some((c) => {
-				const inCardTitle = c.title?.toLowerCase().includes(q) ?? false;
-				const inContent = c.contentHtml?.toLowerCase().includes(q) ?? false;
-				return inCardTitle || inContent;
-			});
-			return inTitle || inSub || inCards;
+			return inTitle || inSub || cardTexts(slide).some((text) => text.includes(q));
 		});
 	}
 

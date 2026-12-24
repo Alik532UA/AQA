@@ -2,6 +2,7 @@
 	import type { Slide } from '#lib/data/slidesData';
 	import GlossaryPopover from './GlossaryPopover.svelte';
 	import { glossaryData, type GlossaryTerm } from '#lib/data/glossary';
+	import { highlightHtml as highlightText } from '#lib/utils/searchText';
 	import { onDestroy } from 'svelte';
 
 	interface Props {
@@ -150,16 +151,6 @@
 		if (openTimeout) clearTimeout(openTimeout);
 		if (closeTimeout) clearTimeout(closeTimeout);
 	});
-
-	function highlightText(html: string, query: string) {
-		if (!query || !query.trim()) return html;
-		const cleanQuery = query.trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-		const regex = new RegExp(`(?![^<]*>)(${cleanQuery})`, 'gi');
-		return html.replace(
-			regex,
-			'<mark class="bg-cyan-500/40 text-cyan-200 px-0.5 rounded font-bold shadow-[0_0_8px_#00f0ff]">$1</mark>'
-		);
-	}
 </script>
 
 <svelte:window

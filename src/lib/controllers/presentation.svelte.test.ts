@@ -55,6 +55,16 @@ describe('PresentationController (Architecture & State)', () => {
 		expect(ctrl.showSearchResults).toBe(true);
 	});
 
+	it('шукає видимий текст, а не розмітку слайдів', () => {
+		ctrl.setSearch('text-cyan-300');
+		expect(ctrl.matchingSlides).toEqual([]);
+		ctrl.setSearch('<strong');
+		expect(ctrl.matchingSlides).toEqual([]);
+
+		ctrl.setSearch('List<');
+		expect(ctrl.matchingSlides.length).toBeGreaterThan(0);
+	});
+
 	it('змінює масштаб шрифту в межах 75%-140%', () => {
 		ctrl.changeFontScale(10);
 		expect(ctrl.fontScale).toBe(110);
