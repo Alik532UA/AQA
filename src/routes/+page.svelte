@@ -385,7 +385,7 @@
 					type="button"
 					onclick={triggerPrint}
 					class="p-1 rounded-md bg-[#09111c] border border-cyan-900 text-slate-300 hover:text-cyan-300 hover:border-cyan-600 cursor-pointer transition-all flex items-center gap-1 text-[11px] font-mono"
-					title="Друк / Зберегти всі 16 слайдів у PDF"
+					title="Друк / Зберегти всі слайди ({slidesData.length}) у PDF"
 				>
 					<Printer class="w-3.5 h-3.5" />
 					<span class="hidden md:inline text-[10px]">PDF</span>
