@@ -157,14 +157,21 @@
 			break-after: page;
 			min-height: 95dvh;
 		}
+		/* Картки розфарбовані для чорного екрана: на білому папері світлий текст зникає. */
+		.print-card-content :global(*) {
+			color: #1e293b !important;
+			background: transparent !important;
+			border-color: #cbd5e1 !important;
+			box-shadow: none !important;
+		}
 		.print-card-content :global(h4) {
 			font-weight: 700;
-			color: #0f172a;
+			color: #0f172a !important;
 			margin-top: 4px;
 			margin-bottom: 2px;
 		}
 		.print-card-content :global(strong) {
-			color: #0284c7;
+			color: #0369a1 !important;
 		}
 		.print-card-content :global(ul),
 		.print-card-content :global(ol) {
@@ -173,7 +180,7 @@
 		.print-card-content :global(pre),
 		.print-card-content :global(code) {
 			font-family: monospace;
-			background: #f1f5f9;
+			background: #f1f5f9 !important;
 			padding: 1px 3px;
 			border-radius: 3px;
 			border: 1px solid #cbd5e1;

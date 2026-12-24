@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { describe, it, expect } from 'vitest';
+import { readFileSync } from 'node:fs';
 import { render } from 'svelte/server';
 import PrintBooklet from './PrintBooklet.svelte';
 import { buildBookletContents } from '#lib/data/bookletContents';
@@ -22,6 +23,14 @@ function renderedContents(slides: Slide[]): [number, string][] {
 		m[2].replace(/&lt;/g, '<').replace(/&amp;/g, '&')
 	]);
 }
+
+describe('Кольори буклету на папері', () => {
+	it('перебивають світлі екранні кольори карток', () => {
+		const source = readFileSync('src/lib/components/PrintBooklet.svelte', 'utf8');
+		const print = source.slice(source.indexOf('@media print'));
+		expect(print).toMatch(/\.print-card-content :global\(\*\) \{\s*color: #1e293b !important;/);
+	});
+});
 
 describe('Зміст друкованого буклету', () => {
 	it('перелічує кожен слайд один раз, у порядку сторінок і з його назвою', () => {
