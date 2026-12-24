@@ -106,20 +106,16 @@
 		presentation.closeSearchResults();
 	}
 
+	// Стан кнопки міняє лише подія fullscreenchange: браузер може й відмовити,
+	// а на iPhone цього методу немає зовсім.
 	function toggleFullscreen() {
-		if (!document.fullscreenElement) {
-			document.documentElement.requestFullscreen().catch((err) => {
-				console.error(`Error attempting to enable fullscreen: ${err.message}`);
-			});
-			isFullscreen = true;
-			presentation.isFullscreen = true;
-		} else {
-			if (document.exitFullscreen) {
-				document.exitFullscreen();
-				isFullscreen = false;
-				presentation.isFullscreen = false;
-			}
+		if (document.fullscreenElement) {
+			document.exitFullscreen?.();
+			return;
 		}
+		document.documentElement.requestFullscreen?.().catch((err) => {
+			console.error(`Error attempting to enable fullscreen: ${err.message}`);
+		});
 	}
 
 	// Keyboard arrow and shortcut navigation
