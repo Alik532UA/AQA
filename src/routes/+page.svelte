@@ -294,7 +294,7 @@
 				<!-- Search Dropdown Results Popover -->
 				{#if showSearchResults && searchQuery.trim()}
 					<div
-						class="absolute top-full left-0 right-0 mt-1.5 bg-[#060c18] border border-cyan-500/80 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.9)] p-2 z-50 max-h-72 overflow-y-auto space-y-1"
+						class="fixed inset-x-2 top-11 sm:absolute sm:inset-x-0 sm:top-full sm:min-w-72 mt-1.5 bg-[#060c18] border border-cyan-500/80 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.9)] p-2 z-50 max-h-72 overflow-y-auto space-y-1"
 					>
 						<div
 							class="text-[10px] font-mono text-cyan-400 px-2 py-0.5 flex items-center justify-between"
