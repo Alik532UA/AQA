@@ -281,14 +281,18 @@
 				</div>
 
 				<!-- Search Dropdown Results Popover -->
-				{#if showSearchResults && searchQuery.trim() && matchingSlides.length > 0}
+				{#if showSearchResults && searchQuery.trim()}
 					<div
 						class="absolute top-full left-0 right-0 mt-1.5 bg-[#060c18] border border-cyan-500/80 rounded-xl shadow-[0_10px_30px_rgba(0,0,0,0.9)] p-2 z-50 max-h-72 overflow-y-auto space-y-1"
 					>
 						<div
 							class="text-[10px] font-mono text-cyan-400 px-2 py-0.5 flex items-center justify-between"
 						>
-							<span>Знайдено у {matchingSlides.length} слайдах:</span>
+							<span>
+								{matchingSlides.length > 0
+									? `Знайдено у ${matchingSlides.length} слайдах:`
+									: 'Нічого не знайдено'}
+							</span>
 							<button
 								type="button"
 								onclick={closeSearchResults}
@@ -298,6 +302,12 @@
 								✕
 							</button>
 						</div>
+						{#if matchingSlides.length === 0}
+							<p class="px-2 py-1.5 text-xs text-slate-300 break-words">
+								За запитом «{searchQuery.trim()}» слайдів немає. Спробуйте коротше слово або
+								англійський термін.
+							</p>
+						{/if}
 						{#each matchingSlides as match}
 							<button
 								type="button"

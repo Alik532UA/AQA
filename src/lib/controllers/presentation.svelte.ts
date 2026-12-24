@@ -131,7 +131,10 @@ export class PresentationController {
 		if (query.trim()) {
 			this.showSearchResults = true;
 			const count = this.matchingSlides.length;
-			this.announcement = `Знайдено ${count} слайдів за запитом "${query}"`;
+			this.announcement =
+				count > 0
+					? `Знайдено ${count} слайдів за запитом "${query}"`
+					: `Нічого не знайдено за запитом "${query}"`;
 		} else {
 			this.showSearchResults = false;
 		}

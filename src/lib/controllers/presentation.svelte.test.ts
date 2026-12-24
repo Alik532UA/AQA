@@ -55,6 +55,13 @@ describe('PresentationController (Architecture & State)', () => {
 		expect(ctrl.showSearchResults).toBe(true);
 	});
 
+	it('повідомляє, коли пошук нічого не знайшов', () => {
+		ctrl.setSearch('немаєтакого');
+		expect(ctrl.matchingSlides).toEqual([]);
+		expect(ctrl.showSearchResults).toBe(true);
+		expect(ctrl.announcement).toBe('Нічого не знайдено за запитом "немаєтакого"');
+	});
+
 	it('шукає видимий текст, а не розмітку слайдів', () => {
 		ctrl.setSearch('text-cyan-300');
 		expect(ctrl.matchingSlides).toEqual([]);
