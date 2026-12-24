@@ -5,6 +5,7 @@
 	import SlideView from '#lib/components/SlideView.svelte';
 	import PrintBooklet from '#lib/components/PrintBooklet.svelte';
 	import { slideToMarkdown } from '#lib/utils/markdownExporter';
+	import { shortcutKey } from '#lib/utils/shortcutKey';
 	import { presentation, type CategoryKey } from '#lib/controllers/presentation.svelte';
 	import {
 		Search,
@@ -132,7 +133,9 @@
 			return;
 		}
 
-		if (e.ctrlKey && e.key.toLowerCase() === 'b') {
+		const key = shortcutKey(e);
+
+		if (e.ctrlKey && key === 'b') {
 			e.preventDefault();
 			toggleSidebarCollapse();
 			return;
@@ -148,7 +151,7 @@
 				: 'select, [contenteditable]';
 		if (target.closest?.(ownsKey)) return;
 
-		if (e.key === '[' || e.key === ']') {
+		if (key === '[' || key === ']') {
 			e.preventDefault();
 			toggleSidebarCollapse();
 			return;
@@ -160,7 +163,7 @@
 		} else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
 			e.preventDefault();
 			goToPrevSlide();
-		} else if (e.key === 'f' || e.key === 'F') {
+		} else if (key === 'f') {
 			toggleFullscreen();
 		}
 	}
