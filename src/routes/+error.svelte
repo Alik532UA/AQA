@@ -2,7 +2,11 @@
 	import { page } from '$app/state';
 </script>
 
-<div class="min-h-screen flex items-center justify-center p-6 bg-[#030712] text-white">
+<main
+	id="main-content"
+	tabindex="-1"
+	class="min-h-screen flex items-center justify-center p-6 bg-[#030712] text-white outline-none"
+>
 	<div
 		class="max-w-md w-full bg-[#0b1320] rounded-2xl p-8 border border-cyan-500/30 text-center shadow-[0_0_30px_rgba(0,240,255,0.1)]"
 	>
@@ -20,4 +24,4 @@
 			Повернутися до дашборду
 		</a>
 	</div>
-</div>
+</main>

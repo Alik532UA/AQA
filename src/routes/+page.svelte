@@ -439,7 +439,11 @@
 		</header>
 
 		<!-- Main Active Slide Content -->
-		<main class="flex-1 overflow-hidden p-2 lg:p-3 bg-black flex flex-col justify-center">
+		<main
+			id="main-content"
+			tabindex="-1"
+			class="flex-1 overflow-hidden p-2 lg:p-3 bg-black flex flex-col justify-center outline-none"
+		>
 			<SlideView slide={currentSlide} {searchQuery} {fontScale} />
 		</main>
 	</div>
